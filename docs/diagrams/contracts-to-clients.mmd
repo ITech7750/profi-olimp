@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant OpenAPI as backend/contracts
+    participant Gradle as contract-generator
+    participant B as backend/services
+    participant FE as frontend/packages/generated-clients
+
+    OpenAPI->>Gradle: обновление OpenAPI спецификации
+    Gradle->>B: generateServerInterfaces / generateDtoModels
+    Gradle->>FE: generateTypeScriptClient / syncFrontendClient
+    B->>B: handwritten implementation поверх generated interfaces
+    FE->>FE: typed frontend wrappers и baseline exports

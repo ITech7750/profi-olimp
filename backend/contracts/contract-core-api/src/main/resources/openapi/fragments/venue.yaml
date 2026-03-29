@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info:
+  title: Venue fragment
+  version: v1
+paths:
+  /api/core/venues:
+    get:
+      operationId: listVenues
+      summary: Получить список площадок
+    post:
+      operationId: createVenue
+      summary: Создать площадку

@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant UI as Клиент
+    participant Core as core-service
+    participant DB as Нормализованные таблицы
+    participant RM as booking_summary_rm
+
+    UI->>Core: POST /api/core/bookings
+    Core->>DB: write model
+    Core->>Core: DomainEvent
+    Core->>RM: обновление проекции
+    UI->>Core: GET /api/core/bookings/read-models/{id}
+    Core->>RM: query read model
+    RM-->>Core: BookingSummaryResponse
+    Core-->>UI: BaseApiResponse<BookingSummaryResponse>

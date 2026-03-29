@@ -1,0 +1,130 @@
+openapi: 3.0.3
+info:
+  title: Olymp Platform Demo Contract
+  version: v1
+  description: Демонстрационный контракт для документации. Канонические спецификации находятся в backend/contracts/*/src/main/resources/openapi.
+servers:
+  - url: http://localhost:8080
+security:
+  - bearer-jwt: []
+paths:
+  /api/core/venues:
+    get:
+      summary: Получить список площадок
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Создать площадку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VenueCreateRequest"
+      responses:
+        "200":
+          description: Created
+  /api/core/events:
+    get:
+      summary: Получить список событий
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Создать событие
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventCreateRequest"
+      responses:
+        "200":
+          description: Created
+  /api/core/bookings:
+    post:
+      summary: Создать бронирование
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingCreateRequest"
+      responses:
+        "200":
+          description: Created
+        "409":
+          description: Конфликт
+  /api/core/bookings/read-models/{bookingId}:
+    get:
+      summary: Получить проекцию бронирования
+      parameters:
+        - in: path
+          name: bookingId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearer-jwt:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    VenueCreateRequest:
+      type: object
+      required: [name, city, seats]
+      properties:
+        name:
+          type: string
+        city:
+          type: string
+        seats:
+          type: array
+          items:
+            $ref: "#/components/schemas/SeatCreateRequest"
+    SeatCreateRequest:
+      type: object
+      required: [code, zone]
+      properties:
+        code:
+          type: string
+        zone:
+          type: string
+    EventCreateRequest:
+      type: object
+      required: [venueId, title, startsAt, endsAt, status]
+      properties:
+        venueId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+    BookingCreateRequest:
+      type: object
+      required: [eventId, customerEmail, seatIds]
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        customerEmail:
+          type: string
+          format: email
+        seatIds:
+          type: array
+          items:
+            type: string
+            format: uuid

@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info:
+  title: Event fragment
+  version: v1
+paths:
+  /api/core/events:
+    get:
+      operationId: listEvents
+      summary: Получить список событий
+    post:
+      operationId: createEvent
+      summary: Создать событие

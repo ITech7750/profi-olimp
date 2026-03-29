@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Admin API
+  version: v1
+tags:
+  - name: Администрирование
+paths:
+  /admin/bookings:
+    get:
+      operationId: listAdminBookings
+      tags: [Администрирование]
+      summary: Демо-список бронирований для админки
+      responses:
+        '200':
+          description: OK

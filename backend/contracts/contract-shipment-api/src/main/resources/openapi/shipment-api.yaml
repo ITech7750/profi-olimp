@@ -1,0 +1,346 @@
+openapi: 3.0.3
+info:
+  title: Оптимальная загрузка труб
+  version: v1
+  description: API для расчета, как лучше загрузить трубы в транспорт
+tags:
+  - name: Диаметры труб
+  - name: Толщина стенки трубы
+  - name: Трубы
+  - name: Транспорт
+  - name: Правила загрузки
+  - name: Расчеты загрузки
+paths:
+  /api/shipment/diameters:
+    get:
+      operationId: listDiameters
+      tags: [Диаметры труб]
+      summary: Получить список вообще всех диаметров труб
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: createDiameter
+      tags: [Диаметры труб]
+      summary: Создать диаметр трубы
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/diameters/{diameterId}:
+    get:
+      operationId: getDiameter
+      tags: [Диаметры труб]
+      summary: Получить диаметр трубы
+      parameters:
+        - name: diameterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    put:
+      operationId: updateDiameter
+      tags: [Диаметры труб]
+      summary: Обновить диаметр трубы
+      parameters:
+        - name: diameterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    delete:
+      operationId: deleteDiameter
+      tags: [Диаметры труб]
+      summary: Удалить диаметр трубы
+      parameters:
+        - name: diameterId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/thicknesses:
+    get:
+      operationId: listThicknesses
+      tags: [Толщина стенки трубы]
+      summary: Получить список вообще всех имеющихся с сист. толщин стенки трубы
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: createThickness
+      tags: [Толщина стенки трубы]
+      summary: Создать толщину стенки трубы
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/thicknesses/{thicknessId}:
+    get:
+      operationId: getThickness
+      tags: [Толщина стенки трубы]
+      summary: Получить толщину стенки трубы
+      parameters:
+        - name: thicknessId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    put:
+      operationId: updateThickness
+      tags: [Толщина стенки трубы]
+      summary: Обновить толщину стенки трубы
+      parameters:
+        - name: thicknessId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    delete:
+      operationId: deleteThickness
+      tags: [Толщина стенки трубы]
+      summary: Удалить толщину стенки трубы
+      parameters:
+        - name: thicknessId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/pipes:
+    get:
+      operationId: listPipes
+      tags: [Трубы]
+      summary: Получить список труб
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: createPipe
+      tags: [Трубы]
+      summary: Создать н-ю запись о трубе
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/pipes/{pipeId}:
+    get:
+      operationId: getPipe
+      tags: [Трубы]
+      summary: Получить данные по трубе
+      parameters:
+        - name: pipeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    put:
+      operationId: updatePipe
+      tags: [Трубы]
+      summary: Обновить данные по трубе
+      parameters:
+        - name: pipeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    delete:
+      operationId: deletePipe
+      tags: [Трубы]
+      summary: Удалить запись о трубе
+      parameters:
+        - name: pipeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/transports:
+    get:
+      operationId: listTransports
+      tags: [Транспорт]
+      summary: Получить список транспорта
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: createTransport
+      tags: [Транспорт]
+      summary: Создать транспорт
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/transports/{transportId}:
+    get:
+      operationId: getTransport
+      tags: [Транспорт]
+      summary: Получить данные по транспорту
+      parameters:
+        - name: transportId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    put:
+      operationId: updateTransport
+      tags: [Транспорт]
+      summary: Обновить данные по транспорту
+      parameters:
+        - name: transportId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    delete:
+      operationId: deleteTransport
+      tags: [Транспорт]
+      summary: Удалить транспорт
+      parameters:
+        - name: transportId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/loading-rules:
+    get:
+      operationId: listLoadingRules
+      tags: [Правила загрузки]
+      summary: Получить список правил загрузки
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: createLoadingRule
+      tags: [Правила загрузки]
+      summary: Создать правило загрузки
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/loading-rules/{loadingRuleId}:
+    get:
+      operationId: getLoadingRule
+      tags: [Правила загрузки]
+      summary: Получить правило загрузки
+      parameters:
+        - name: loadingRuleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    put:
+      operationId: updateLoadingRule
+      tags: [Правила загрузки]
+      summary: Обновить правило загрузки
+      parameters:
+        - name: loadingRuleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    delete:
+      operationId: deleteLoadingRule
+      tags: [Правила загрузки]
+      summary: Удалить правило загрузки
+      parameters:
+        - name: loadingRuleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+
+  /api/shipment/calculations:
+    get:
+      operationId: listCalculations
+      tags: [Расчеты загрузки]
+      summary: Получить список расчетов загрузки
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: createCalculation
+      tags: [Расчеты загрузки]
+      summary: Выполнить расчет загрузки
+      responses:
+        '200':
+          description: OK
+        '409':
+          description: Недостаточно данных для расчета
+
+  /api/shipment/calculations/{calculationId}:
+    get:
+      operationId: getCalculation
+      tags: [Расчеты загрузки]
+      summary: Получить детали расчета загрузки
+      parameters:
+        - name: calculationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK

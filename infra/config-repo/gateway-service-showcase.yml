@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+              filters:
+                - StripPrefix=1
+            - id: core-service
+              uri: lb://core-service
+              predicates:
+                - Path=/api/core/**
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: ${DISCOVERY_URL:http://discovery-service:8761/eureka}
+
+app:
+  security:
+    enabled: true
+    permit-all:
+      - /api/auth/**
+      - /actuator/**

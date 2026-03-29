@@ -1,0 +1,16 @@
+{
+  "name": "olymp-platform-frontend",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev --workspace @olymp-platform/admin-app",
+    "build:admin": "npm run build --workspace @olymp-platform/admin-app",
+    "build:packages": "npm run build --workspace @olymp-platform/shared && npm run build --workspace @olymp-platform/generated-clients && npm run build --workspace @olymp-platform/api-client && npm run build --workspace @olymp-platform/auth-client && npm run build --workspace @olymp-platform/ui-kit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

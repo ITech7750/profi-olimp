@@ -1,0 +1,31 @@
+flowchart LR
+    Client["Пользователь / жюри / UI"]
+    Gateway["gateway-service"]
+    Auth["auth-service"]
+    Core["core-service"]
+    Config["config-server"]
+    Discovery["discovery-service"]
+    Postgres[("PostgreSQL")]
+    Kafka[("Kafka")]
+    Redis[("Redis")]
+    Admin["admin-app"]
+    Widget["widget-app"]
+    Nginx["nginx"]
+
+    Client --> Admin
+    Client --> Widget
+    Client --> Gateway
+    Nginx --> Admin
+    Nginx --> Widget
+    Nginx --> Gateway
+    Gateway --> Auth
+    Gateway --> Core
+    Auth --> Redis
+    Core --> Postgres
+    Core -. optional события .-> Kafka
+    Auth -. showcase config .-> Config
+    Core -. showcase config .-> Config
+    Gateway -. showcase config .-> Config
+    Auth -. showcase discovery .-> Discovery
+    Core -. showcase discovery .-> Discovery
+    Gateway -. showcase discovery .-> Discovery

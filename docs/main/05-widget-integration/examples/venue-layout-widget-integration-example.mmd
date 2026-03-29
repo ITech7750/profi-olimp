@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Host as Сайт-организатор
+    participant Widget as Виджет
+    participant Api as Backend API
+    participant Pay as Платежный сервис
+
+    Host->>Widget: eventId + hostContext
+    Widget->>Api: GET схема + доступность
+    Api-->>Widget: схема площадки + объекты продажи
+    Widget->>Api: POST резервирование
+    Api-->>Widget: reservationId + paymentRedirect
+    Widget->>Pay: redirect на оплату
+    Pay-->>Host: returnUrl / callback

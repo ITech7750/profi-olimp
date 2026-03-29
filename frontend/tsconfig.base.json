@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "paths": {
+      "@olymp-platform/shared": ["packages/shared/src/index.ts"],
+      "@olymp-platform/ui-kit": ["packages/ui-kit/src/index.tsx"],
+      "@olymp-platform/generated-clients": ["packages/generated-clients/src/index.ts"],
+      "@olymp-platform/api-client": ["packages/api-client/src/index.ts"],
+      "@olymp-platform/auth-client": ["packages/auth-client/src/index.ts"]
+    },
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  }
+}

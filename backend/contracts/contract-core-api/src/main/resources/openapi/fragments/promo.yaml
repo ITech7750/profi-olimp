@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: Promo fragment
+  version: v1
+paths:
+  /api/core/promos:
+    get:
+      operationId: listPromos
+      summary: Получить список промоакций
+    post:
+      operationId: createPromo
+      summary: Создать промоакцию
+  /api/core/promos/{promoId}:
+    get:
+      operationId: getPromo
+      summary: Получить промоакцию по идентификатору
+    put:
+      operationId: updatePromo
+      summary: Обновить промоакцию
+    delete:
+      operationId: deletePromo
+      summary: Удалить промоакцию
+  /api/core/promos/{promoId}/participants:
+    post:
+      operationId: addPromoParticipant
+      summary: Добавить участника в промоакцию
+  /api/core/promos/{promoId}/participants/{participantId}:
+    delete:
+      operationId: deletePromoParticipant
+      summary: Удалить участника из промоакции
+  /api/core/promos/{promoId}/prizes:
+    post:
+      operationId: addPromoPrize
+      summary: Добавить приз в промоакцию
+  /api/core/promos/{promoId}/prizes/{prizeId}:
+    delete:
+      operationId: deletePromoPrize
+      summary: Удалить приз из промоакции
+  /api/core/promos/{promoId}/raffle:
+    post:
+      operationId: rafflePromo
+      summary: Провести розыгрыш призов
+

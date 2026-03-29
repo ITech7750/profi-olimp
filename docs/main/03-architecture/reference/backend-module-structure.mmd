@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph CoreService["backend/services/core-service"]
+        Controller["controller"]
+        Application["application"]
+        Domain["domain"]
+        Infrastructure["infrastructure"]
+        Dto["dto"]
+    end
+
+    subgraph Starters["backend/starters"]
+        Web["web / exception / logging / request-context"]
+        Security["security / auth-model"]
+        Data["db / jpa / crud-jpa / validation / mapping"]
+        Api["openapi / contract-client"]
+        Ext["cqrs / cache / kafka / observability / test / прочее"]
+    end
+
+    subgraph Contracts["backend/contracts"]
+        CoreApi["contract-core-api"]
+        Common["contract-common"]
+        AuthApi["contract-auth-api"]
+        AdminApi["contract-admin-api"]
+        Generator["contract-generator"]
+    end
+
+    Controller --> Application
+    Application --> Domain
+    Application --> Infrastructure
+    Application --> Dto
+    CoreService --> Starters
+    CoreService --> Contracts
+    Generator --> Contracts

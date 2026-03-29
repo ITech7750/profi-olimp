@@ -1,0 +1,8 @@
+flowchart LR
+    AdminUser["Администратор"] --> AdminApp["admin-app (React)"]
+    AdminApp --> AuthApi["auth-service"]
+    AdminApp --> CoreApi["core-service /api/core"]
+    CoreApi --> Pg[(PostgreSQL)]
+
+    ExternalModule["Внешний модуль (опционально)"] --> CoreApi
+    ExternalModule --> AuthApi

@@ -1,0 +1,190 @@
+create table pipe_diameter_ref (
+    diameter_id uuid primary key,
+    value_mm integer not null,
+    active boolean not null default true,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint pipe_diameter_value_uk unique (value_mm)
+);
+
+create table pipe_wall_thickness_ref (
+    thickness_id uuid primary key,
+    value_mm integer not null,
+    active boolean not null default true,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint pipe_wall_thickness_value_uk unique (value_mm)
+);
+
+create table pipe_spec (
+    pipe_id uuid primary key,
+    diameter_id uuid not null references pipe_diameter_ref (diameter_id),
+    thickness_id uuid not null references pipe_wall_thickness_ref (thickness_id),
+    weight_min_tons numeric(10, 3) not null,
+    weight_max_tons numeric(10, 3) not null,
+    length_m numeric(10, 3) not null,
+    active boolean not null default true,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint pipe_spec_weight_ck check (weight_min_tons <= weight_max_tons),
+    constraint pipe_spec_uk unique (diameter_id, thickness_id, length_m)
+);
+
+create index pipe_spec_diameter_idx on pipe_spec (diameter_id);
+create index pipe_spec_thickness_idx on pipe_spec (thickness_id);
+
+create table transport_type_ref (
+    transport_id uuid primary key,
+    code varchar(32) not null,
+    name varchar(120) not null,
+    payload_tons numeric(10, 3) not null,
+    inner_width_m numeric(10, 3) not null,
+    inner_height_m numeric(10, 3) not null,
+    inner_length_m numeric(10, 3) not null,
+    active boolean not null default true,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint transport_type_code_uk unique (code)
+);
+
+create table loading_rule (
+    loading_rule_id uuid primary key,
+    pipe_id uuid not null references pipe_spec (pipe_id),
+    transport_id uuid not null references transport_type_ref (transport_id),
+    min_units integer not null,
+    max_units integer not null,
+    active boolean not null default true,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint loading_rule_units_ck check (min_units > 0 and max_units > 0 and min_units <= max_units),
+    constraint loading_rule_uk unique (pipe_id, transport_id)
+);
+
+create index loading_rule_pipe_idx on loading_rule (pipe_id);
+create index loading_rule_transport_idx on loading_rule (transport_id);
+
+create table shipment_calculation (
+    calculation_id uuid primary key,
+    pipe_id uuid not null references pipe_spec (pipe_id),
+    preferred_transport_id uuid references transport_type_ref (transport_id),
+    requested_quantity integer not null,
+    status varchar(32) not null,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint shipment_calculation_quantity_ck check (requested_quantity > 0)
+);
+
+create index shipment_calculation_pipe_idx on shipment_calculation (pipe_id);
+create index shipment_calculation_transport_idx on shipment_calculation (preferred_transport_id);
+
+create table shipment_calculation_option (
+    option_id uuid primary key,
+    calculation_id uuid not null references shipment_calculation (calculation_id) on delete cascade,
+    transport_id uuid not null references transport_type_ref (transport_id),
+    required_units integer not null,
+    capacity_per_unit integer not null,
+    total_capacity integer not null,
+    spare_capacity integer not null,
+    last_unit_load integer not null,
+    created_at timestamp with time zone not null default now(),
+    updated_at timestamp with time zone not null default now(),
+    version bigint not null default 0,
+    constraint shipment_option_required_units_ck check (required_units > 0),
+    constraint shipment_option_capacity_ck check (capacity_per_unit > 0),
+    constraint shipment_option_total_capacity_ck check (total_capacity >= capacity_per_unit),
+    constraint shipment_option_last_unit_load_ck check (last_unit_load > 0)
+);
+
+create index shipment_option_calculation_idx on shipment_calculation_option (calculation_id);
+
+insert into pipe_diameter_ref (diameter_id, value_mm) values
+    ('10000000-0000-0000-0000-000000000001', 273),
+    ('10000000-0000-0000-0000-000000000002', 325),
+    ('10000000-0000-0000-0000-000000000003', 377),
+    ('10000000-0000-0000-0000-000000000004', 426),
+    ('10000000-0000-0000-0000-000000000005', 530),
+    ('10000000-0000-0000-0000-000000000006', 630),
+    ('10000000-0000-0000-0000-000000000007', 720),
+    ('10000000-0000-0000-0000-000000000008', 820),
+    ('10000000-0000-0000-0000-000000000009', 920),
+    ('10000000-0000-0000-0000-000000000010', 1020),
+    ('10000000-0000-0000-0000-000000000011', 1420);
+
+insert into pipe_wall_thickness_ref (thickness_id, value_mm) values
+    ('20000000-0000-0000-0000-000000000001', 6),
+    ('20000000-0000-0000-0000-000000000002', 7),
+    ('20000000-0000-0000-0000-000000000003', 8),
+    ('20000000-0000-0000-0000-000000000004', 9),
+    ('20000000-0000-0000-0000-000000000005', 10),
+    ('20000000-0000-0000-0000-000000000006', 12),
+    ('20000000-0000-0000-0000-000000000007', 14);
+
+insert into transport_type_ref (
+    transport_id, code, name, payload_tons, inner_width_m, inner_height_m, inner_length_m
+) values
+    ('30000000-0000-0000-0000-000000000001', 'TRUCK', 'Автотранспорт', 40.000, 2.450, 2.400, 13.600),
+    ('30000000-0000-0000-0000-000000000002', 'RAIL_WAGON', 'ЖД вагон', 69.000, 2.878, 2.060, 12.118);
+
+insert into pipe_spec (
+    pipe_id, diameter_id, thickness_id, weight_min_tons, weight_max_tons, length_m
+) values
+    ('40000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 46.000, 50.000, 11.000),
+    ('40000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000003', 49.000, 56.000, 11.000),
+    ('40000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000001', 38.000, 40.000, 11.000),
+    ('40000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 42.000, 47.000, 11.000),
+    ('40000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000005', 40.000, 42.000, 11.000),
+    ('40000000-0000-0000-0000-000000000006', '10000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000004', 40.000, 45.000, 11.000),
+    ('40000000-0000-0000-0000-000000000007', '10000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000002', 32.500, 33.500, 11.000),
+    ('40000000-0000-0000-0000-000000000008', '10000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000003', 36.500, 38.500, 11.000),
+    ('40000000-0000-0000-0000-000000000009', '10000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000005', 34.000, 34.000, 11.000),
+    ('40000000-0000-0000-0000-000000000010', '10000000-0000-0000-0000-000000000005', '20000000-0000-0000-0000-000000000003', 33.500, 38.500, 11.000),
+    ('40000000-0000-0000-0000-000000000011', '10000000-0000-0000-0000-000000000006', '20000000-0000-0000-0000-000000000003', 27.500, 29.500, 11.000),
+    ('40000000-0000-0000-0000-000000000012', '10000000-0000-0000-0000-000000000006', '20000000-0000-0000-0000-000000000004', 32.000, 33.000, 11.000),
+    ('40000000-0000-0000-0000-000000000013', '10000000-0000-0000-0000-000000000007', '20000000-0000-0000-0000-000000000003', 20.000, 25.000, 11.000),
+    ('40000000-0000-0000-0000-000000000014', '10000000-0000-0000-0000-000000000008', '20000000-0000-0000-0000-000000000003', 19.500, 20.500, 11.000),
+    ('40000000-0000-0000-0000-000000000015', '10000000-0000-0000-0000-000000000008', '20000000-0000-0000-0000-000000000004', 22.000, 23.000, 11.000),
+    ('40000000-0000-0000-0000-000000000016', '10000000-0000-0000-0000-000000000009', '20000000-0000-0000-0000-000000000003', 17.200, 19.500, 11.000),
+    ('40000000-0000-0000-0000-000000000017', '10000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000005', 15.000, 15.000, 11.000),
+    ('40000000-0000-0000-0000-000000000018', '10000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000006', 15.500, 16.500, 11.000),
+    ('40000000-0000-0000-0000-000000000019', '10000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000007', 20.000, 23.000, 11.000),
+    ('40000000-0000-0000-0000-000000000020', '10000000-0000-0000-0000-000000000011', '20000000-0000-0000-0000-000000000007', 20.000, 23.000, 11.000);
+
+insert into loading_rule (loading_rule_id, pipe_id, transport_id, min_units, max_units) values
+    ('50000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000002', 103, 110),
+    ('50000000-0000-0000-0000-000000000002', '40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', 103, 110),
+    ('50000000-0000-0000-0000-000000000003', '40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000002', 70, 72),
+    ('50000000-0000-0000-0000-000000000004', '40000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000002', 70, 72),
+    ('50000000-0000-0000-0000-000000000005', '40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000002', 44, 48),
+    ('50000000-0000-0000-0000-000000000006', '40000000-0000-0000-0000-000000000006', '30000000-0000-0000-0000-000000000002', 52, 54),
+    ('50000000-0000-0000-0000-000000000007', '40000000-0000-0000-0000-000000000007', '30000000-0000-0000-0000-000000000002', 40, 40),
+    ('50000000-0000-0000-0000-000000000008', '40000000-0000-0000-0000-000000000008', '30000000-0000-0000-0000-000000000002', 40, 40),
+    ('50000000-0000-0000-0000-000000000009', '40000000-0000-0000-0000-000000000009', '30000000-0000-0000-0000-000000000002', 40, 40),
+    ('50000000-0000-0000-0000-000000000010', '40000000-0000-0000-0000-000000000010', '30000000-0000-0000-0000-000000000002', 29, 35),
+    ('50000000-0000-0000-0000-000000000011', '40000000-0000-0000-0000-000000000011', '30000000-0000-0000-0000-000000000002', 21, 21),
+    ('50000000-0000-0000-0000-000000000012', '40000000-0000-0000-0000-000000000012', '30000000-0000-0000-0000-000000000002', 21, 21),
+    ('50000000-0000-0000-0000-000000000013', '40000000-0000-0000-0000-000000000013', '30000000-0000-0000-0000-000000000002', 13, 16),
+    ('50000000-0000-0000-0000-000000000014', '40000000-0000-0000-0000-000000000014', '30000000-0000-0000-0000-000000000002', 11, 11),
+    ('50000000-0000-0000-0000-000000000015', '40000000-0000-0000-0000-000000000015', '30000000-0000-0000-0000-000000000002', 11, 11),
+    ('50000000-0000-0000-0000-000000000016', '40000000-0000-0000-0000-000000000016', '30000000-0000-0000-0000-000000000002', 16, 16),
+    ('50000000-0000-0000-0000-000000000017', '40000000-0000-0000-0000-000000000017', '30000000-0000-0000-0000-000000000002', 6, 6),
+    ('50000000-0000-0000-0000-000000000018', '40000000-0000-0000-0000-000000000018', '30000000-0000-0000-0000-000000000002', 6, 6),
+    ('50000000-0000-0000-0000-000000000019', '40000000-0000-0000-0000-000000000019', '30000000-0000-0000-0000-000000000002', 5, 5),
+    ('50000000-0000-0000-0000-000000000020', '40000000-0000-0000-0000-000000000007', '30000000-0000-0000-0000-000000000001', 19, 19),
+    ('50000000-0000-0000-0000-000000000021', '40000000-0000-0000-0000-000000000008', '30000000-0000-0000-0000-000000000001', 19, 19),
+    ('50000000-0000-0000-0000-000000000022', '40000000-0000-0000-0000-000000000009', '30000000-0000-0000-0000-000000000001', 19, 19),
+    ('50000000-0000-0000-0000-000000000023', '40000000-0000-0000-0000-000000000010', '30000000-0000-0000-0000-000000000001', 16, 16),
+    ('50000000-0000-0000-0000-000000000024', '40000000-0000-0000-0000-000000000011', '30000000-0000-0000-0000-000000000001', 11, 11),
+    ('50000000-0000-0000-0000-000000000025', '40000000-0000-0000-0000-000000000012', '30000000-0000-0000-0000-000000000001', 11, 11),
+    ('50000000-0000-0000-0000-000000000026', '40000000-0000-0000-0000-000000000013', '30000000-0000-0000-0000-000000000001', 8, 9),
+    ('50000000-0000-0000-0000-000000000027', '40000000-0000-0000-0000-000000000014', '30000000-0000-0000-0000-000000000001', 8, 8),
+    ('50000000-0000-0000-0000-000000000028', '40000000-0000-0000-0000-000000000015', '30000000-0000-0000-0000-000000000001', 8, 8),
+    ('50000000-0000-0000-0000-000000000029', '40000000-0000-0000-0000-000000000016', '30000000-0000-0000-0000-000000000001', 5, 5),
+    ('50000000-0000-0000-0000-000000000030', '40000000-0000-0000-0000-000000000017', '30000000-0000-0000-0000-000000000001', 4, 4),
+    ('50000000-0000-0000-0000-000000000031', '40000000-0000-0000-0000-000000000018', '30000000-0000-0000-0000-000000000001', 4, 4),
+    ('50000000-0000-0000-0000-000000000032', '40000000-0000-0000-0000-000000000020', '30000000-0000-0000-0000-000000000001', 2, 2);

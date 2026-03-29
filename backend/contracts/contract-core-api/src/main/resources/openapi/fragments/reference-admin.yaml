@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+  title: Reference Admin Fragment
+  version: v1
+paths:
+  /api/core/organizations:
+    get:
+      operationId: listOrganizations
+      summary: Получить список организаций
+    post:
+      operationId: createOrganization
+      summary: Создать организацию
+  /api/core/organizations/{organizationId}:
+    get:
+      operationId: getOrganization
+      summary: Получить организацию
+    put:
+      operationId: updateOrganization
+      summary: Обновить организацию
+    delete:
+      operationId: deleteOrganization
+      summary: Удалить организацию
+
+  /api/core/locations:
+    get:
+      operationId: listLocations
+      summary: Получить список локаций
+    post:
+      operationId: createLocation
+      summary: Создать локацию
+  /api/core/locations/{locationId}:
+    get:
+      operationId: getLocation
+      summary: Получить локацию
+    put:
+      operationId: updateLocation
+      summary: Обновить локацию
+    delete:
+      operationId: deleteLocation
+      summary: Удалить локацию
+
+  /api/core/banks:
+    get:
+      operationId: listBanks
+      summary: Получить список банков
+    post:
+      operationId: createBank
+      summary: Создать банк
+  /api/core/banks/{bankId}:
+    get:
+      operationId: getBank
+      summary: Получить банк
+    put:
+      operationId: updateBank
+      summary: Обновить банк
+    delete:
+      operationId: deleteBank
+      summary: Удалить банк
+
+  /api/core/accounts:
+    get:
+      operationId: listAccounts
+      summary: Получить список счетов
+    post:
+      operationId: createAccount
+      summary: Создать счет
+  /api/core/accounts/{accountId}:
+    get:
+      operationId: getAccount
+      summary: Получить счет
+    put:
+      operationId: updateAccount
+      summary: Обновить счет
+    delete:
+      operationId: deleteAccount
+      summary: Удалить счет
+
+  /api/core/users:
+    get:
+      operationId: listUsers
+      summary: Получить список пользователей
+    post:
+      operationId: createUser
+      summary: Создать пользователя
+  /api/core/users/{userId}:
+    get:
+      operationId: getUser
+      summary: Получить пользователя
+    put:
+      operationId: updateUser
+      summary: Обновить пользователя
+    delete:
+      operationId: deleteUser
+      summary: Удалить пользователя
+
+  /api/core/roles:
+    get:
+      operationId: listRoles
+      summary: Получить список ролей
+    post:
+      operationId: createRole
+      summary: Создать роль
+  /api/core/roles/{roleId}:
+    get:
+      operationId: getRole
+      summary: Получить роль
+    put:
+      operationId: updateRole
+      summary: Обновить роль
+    delete:
+      operationId: deleteRole
+      summary: Удалить роль
+
+  /api/core/permissions:
+    get:
+      operationId: listPermissions
+      summary: Получить список разрешений
+    post:
+      operationId: createPermission
+      summary: Создать разрешение
+  /api/core/permissions/{permissionId}:
+    get:
+      operationId: getPermission
+      summary: Получить разрешение
+    put:
+      operationId: updatePermission
+      summary: Обновить разрешение
+    delete:
+      operationId: deletePermission
+      summary: Удалить разрешение
+
+  /api/core/memberships:
+    get:
+      operationId: listMemberships
+      summary: Получить список memberships
+    post:
+      operationId: createMembership
+      summary: Создать membership
+  /api/core/memberships/{membershipId}:
+    get:
+      operationId: getMembership
+      summary: Получить membership
+    put:
+      operationId: updateMembership
+      summary: Обновить membership
+    delete:
+      operationId: deleteMembership
+      summary: Удалить membership

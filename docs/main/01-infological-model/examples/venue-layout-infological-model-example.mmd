@@ -1,0 +1,89 @@
+erDiagram
+    ORGANIZER ||--o{ VENUE : "управляет"
+    VENUE ||--o{ VENUE_LAYOUT : "содержит"
+    VENUE_LAYOUT ||--o{ LAYOUT_OBJECT : "содержит"
+    OBJECT_TYPE ||--o{ LAYOUT_OBJECT : "задает тип"
+    LAYOUT_OBJECT ||--|| SEAT_PLACE : "может быть"
+    LAYOUT_OBJECT ||--|| ADMISSION_ZONE : "может быть"
+    VENUE ||--o{ EVENT : "принимает"
+    EVENT ||--o{ EVENT_SALE_TARGET : "публикует объект продажи"
+    PRICE_CATEGORY ||--o{ EVENT_SALE_TARGET : "задает тариф"
+    LAYOUT_OBJECT ||--o{ EVENT_SALE_TARGET : "продается как"
+    EVENT ||--o{ RESERVATION : "имеет"
+    RESERVATION ||--o{ RESERVATION_ITEM : "содержит"
+    EVENT_SALE_TARGET ||--o{ RESERVATION_ITEM : "резервируется"
+
+    ORGANIZER {
+        UUID organizer_id PK
+        string name
+    }
+
+    VENUE {
+        UUID venue_id PK
+        UUID organizer_id FK
+        string name
+        string city
+    }
+
+    VENUE_LAYOUT {
+        UUID venue_layout_id PK
+        UUID venue_id FK
+        string name
+        int version_no
+    }
+
+    OBJECT_TYPE {
+        string code PK
+        string description
+    }
+
+    LAYOUT_OBJECT {
+        UUID layout_object_id PK
+        UUID venue_layout_id FK
+        string object_type_code FK
+        string title
+    }
+
+    SEAT_PLACE {
+        UUID layout_object_id PK
+        string row_label
+        string seat_label
+    }
+
+    ADMISSION_ZONE {
+        UUID layout_object_id PK
+        string zone_name
+        int capacity
+    }
+
+    EVENT {
+        UUID event_id PK
+        UUID venue_id FK
+        string title
+        datetime starts_at
+    }
+
+    PRICE_CATEGORY {
+        UUID price_category_id PK
+        string name
+    }
+
+    EVENT_SALE_TARGET {
+        UUID event_sale_target_id PK
+        UUID event_id FK
+        UUID layout_object_id FK
+        UUID price_category_id FK
+    }
+
+    RESERVATION {
+        UUID reservation_id PK
+        UUID event_id FK
+        string customer_email
+        string status
+    }
+
+    RESERVATION_ITEM {
+        UUID reservation_item_id PK
+        UUID reservation_id FK
+        UUID event_sale_target_id FK
+    }

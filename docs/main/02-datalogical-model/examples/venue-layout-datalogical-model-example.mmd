@@ -1,0 +1,105 @@
+erDiagram
+    ORGANIZER ||--o{ VENUE : "1:N"
+    VENUE ||--o{ VENUE_LAYOUT : "1:N"
+    VENUE_LAYOUT ||--o{ LAYOUT_OBJECT : "1:N"
+    OBJECT_TYPE_LOOKUP ||--o{ LAYOUT_OBJECT : "1:N"
+    LAYOUT_OBJECT ||--|| SEAT_PLACE : "1:1"
+    LAYOUT_OBJECT ||--|| ADMISSION_ZONE : "1:1"
+    VENUE ||--o{ EVENT : "1:N"
+    EVENT ||--o{ EVENT_SALE_TARGET : "1:N"
+    PRICE_CATEGORY ||--o{ EVENT_SALE_TARGET : "1:N"
+    LAYOUT_OBJECT ||--o{ EVENT_SALE_TARGET : "1:N"
+    EVENT ||--o{ RESERVATION : "1:N"
+    RESERVATION_STATUS_LOOKUP ||--o{ RESERVATION : "1:N"
+    RESERVATION ||--o{ RESERVATION_ITEM : "1:N"
+    EVENT_SALE_TARGET ||--o{ RESERVATION_ITEM : "1:N"
+
+    ORGANIZER {
+        uuid organizer_id PK
+        varchar name
+    }
+
+    VENUE {
+        uuid venue_id PK
+        uuid organizer_id FK
+        varchar name
+        varchar city
+    }
+
+    VENUE_LAYOUT {
+        uuid venue_layout_id PK
+        uuid venue_id FK
+        varchar name
+        int version_no
+        timestamptz created_at
+    }
+
+    OBJECT_TYPE_LOOKUP {
+        varchar code PK
+        varchar description
+    }
+
+    LAYOUT_OBJECT {
+        uuid layout_object_id PK
+        uuid venue_layout_id FK
+        varchar object_type_code FK
+        numeric x
+        numeric y
+        numeric width
+        numeric height
+        numeric rotation
+    }
+
+    SEAT_PLACE {
+        uuid layout_object_id PK
+        varchar row_label
+        varchar seat_label
+    }
+
+    ADMISSION_ZONE {
+        uuid layout_object_id PK
+        varchar zone_name
+        int capacity
+    }
+
+    EVENT {
+        uuid event_id PK
+        uuid venue_id FK
+        varchar title
+        timestamptz starts_at
+        timestamptz ends_at
+    }
+
+    PRICE_CATEGORY {
+        uuid price_category_id PK
+        varchar name
+        numeric price
+    }
+
+    EVENT_SALE_TARGET {
+        uuid event_sale_target_id PK
+        uuid event_id FK
+        uuid layout_object_id FK
+        uuid price_category_id FK
+        numeric effective_price
+    }
+
+    RESERVATION_STATUS_LOOKUP {
+        varchar code PK
+        varchar description
+    }
+
+    RESERVATION {
+        uuid reservation_id PK
+        uuid event_id FK
+        varchar customer_email
+        varchar status FK
+        timestamptz created_at
+    }
+
+    RESERVATION_ITEM {
+        uuid reservation_item_id PK
+        uuid reservation_id FK
+        uuid event_sale_target_id FK
+        int quantity
+    }

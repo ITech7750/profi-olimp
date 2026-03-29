@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Core API
+  version: v1
+  description: Contract-first baseline для CRUD/CQRS задач
+tags:
+  - name: Площадки
+  - name: События
+  - name: Бронирования
+  - name: Организации
+  - name: Локации
+  - name: Банки
+  - name: Счета
+  - name: Пользователи
+  - name: Роли
+  - name: Разрешения
+  - name: Memberships
+paths:
+  /api/core/venues:
+    get:
+      operationId: listVenues
+      tags: [Площадки]
+      summary: Получить список площадок
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      operationId: createVenue
+      tags: [Площадки]
+      summary: Создать площадку
+      responses:
+        '200':
+          description: OK
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/core/events:
+    get:
+      operationId: listEvents
+      tags: [События]
+      summary: Получить список событий
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      operationId: createEvent
+      tags: [События]
+      summary: Создать событие
+      responses:
+        '200':
+          description: OK
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/core/bookings:
+    post:
+      operationId: createBooking
+      tags: [Бронирования]
+      summary: Создать бронирование
+      responses:
+        '200':
+          description: OK
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/core/bookings/{bookingId}:
+    get:
+      operationId: getBooking
+      tags: [Бронирования]
+      summary: Получить бронирование
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/core/bookings/read-models:
+    get:
+      operationId: listBookingSummaries
+      tags: [Бронирования]
+      summary: Получить список read-model бронирований
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/core/bookings/read-models/{bookingId}:
+    get:
+      operationId: getBookingSummary
+      tags: [Бронирования]
+      summary: Получить модель чтения бронирования
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  parameters:
+    BookingId:
+      in: path
+      name: bookingId
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Page:
+      in: query
+      name: page
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    Size:
+      in: query
+      name: size
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Sort:
+      in: query
+      name: sort
+      schema:
+        type: string
+        example: createdAt,DESC
+  responses:
+    BadRequest:
+      description: Некорректный запрос
+    NotFound:
+      description: Сущность не найдена
+    Conflict:
+      description: Конфликт бизнес-правила
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        code:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        requestId:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+x-feature-fragments:
+  - fragments/venue.yaml
+  - fragments/event.yaml
+  - fragments/booking.yaml
+  - fragments/promo.yaml
+  - fragments/secret-santa.yaml
+  - fragments/reference-admin.yaml

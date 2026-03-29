@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph APPS["frontend/apps"]
+        ADMIN["admin-app"]
+        WIDGET["widget-app"]
+    end
+
+    subgraph PACK["frontend/packages"]
+        UI["ui-kit"]
+        SH["shared"]
+        AUTH["auth-client"]
+        API["api-client"]
+        GEN["generated-clients"]
+    end
+
+    subgraph TPL["frontend/templates"]
+        CRUD["admin-crud-template"]
+        WTPL["widget-template"]
+        LOGIN["login-template"]
+        TABLE["table-filter-template"]
+    end
+
+    GEN --> API
+    GEN --> AUTH
+    UI --> ADMIN
+    SH --> ADMIN
+    API --> ADMIN
+    UI --> WIDGET
+    API --> WIDGET

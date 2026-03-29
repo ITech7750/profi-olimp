@@ -1,0 +1,102 @@
+erDiagram
+    ORGANIZATION_UNIT ||--o{ LOCATION_POINT : "organization_id"
+    ORGANIZATION_UNIT ||--o{ BANK_ACCOUNT : "organization_id"
+    BANK_DIRECTORY ||--o{ BANK_ACCOUNT : "bank_id"
+    ACCESS_USER ||--o{ ACCESS_MEMBERSHIP : "user_id"
+    ACCESS_ROLE ||--o{ ACCESS_MEMBERSHIP : "role_id"
+    ORGANIZATION_UNIT ||--o{ ACCESS_MEMBERSHIP : "organization_id"
+    LOCATION_POINT ||--o{ ACCESS_MEMBERSHIP : "location_id"
+    ACCESS_MEMBERSHIP ||--o{ ACCESS_MEMBERSHIP_PERMISSION : "membership_id"
+    ACCESS_PERMISSION ||--o{ ACCESS_MEMBERSHIP_PERMISSION : "permission_id"
+
+    ORGANIZATION_UNIT {
+        uuid organization_id PK
+        varchar name
+        varchar short_name
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    LOCATION_POINT {
+        uuid location_id PK
+        uuid organization_id FK
+        varchar name
+        varchar city
+        varchar address
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    BANK_DIRECTORY {
+        uuid bank_id PK
+        varchar name
+        varchar code
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    BANK_ACCOUNT {
+        uuid account_id PK
+        uuid bank_id FK
+        uuid organization_id FK
+        varchar account_number
+        varchar owner_name
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    ACCESS_USER {
+        uuid user_id PK
+        varchar username
+        varchar full_name
+        varchar email
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    ACCESS_ROLE {
+        uuid role_id PK
+        varchar code
+        varchar name
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    ACCESS_PERMISSION {
+        uuid permission_id PK
+        varchar code
+        varchar name
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    ACCESS_MEMBERSHIP {
+        uuid membership_id PK
+        uuid user_id FK
+        uuid role_id FK
+        uuid organization_id FK
+        uuid location_id FK
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        bigint version
+    }
+
+    ACCESS_MEMBERSHIP_PERMISSION {
+        uuid membership_id FK
+        uuid permission_id FK
+    }

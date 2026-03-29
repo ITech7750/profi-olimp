@@ -1,0 +1,45 @@
+flowchart LR
+    subgraph C["backend/contracts"]
+        CC["contract-common"]
+        CA["contract-auth-api"]
+        CK["contract-core-api"]
+        CAD["contract-admin-api"]
+        CG["contract-generator"]
+    end
+
+    subgraph S["backend/starters"]
+        SW["starter-web"]
+        SE["starter-exception"]
+        SL["starter-logging"]
+        SRC["starter-request-context"]
+        SS["starter-security"]
+        SDB["starter-db"]
+        SJ["starter-jpa"]
+        SM["starter-mapping"]
+        SO["starter-openapi"]
+        SCQ["starter-cqrs"]
+        SK["starter-kafka"]
+        SCH["starter-cache"]
+        STO["starter-observability"]
+        ST["starter-test"]
+    end
+
+    subgraph R["backend/services"]
+        CORE["core-service"]
+        AUTH["auth-service"]
+        GW["gateway-service"]
+        CFG["config-server"]
+        DISC["discovery-service"]
+    end
+
+    CC --> SW
+    CC --> CA
+    CC --> CK
+    SW --> CORE
+    SE --> CORE
+    SM --> CORE
+    CK --> CORE
+    SW --> AUTH
+    SS --> AUTH
+    CA --> AUTH
+    SS --> GW

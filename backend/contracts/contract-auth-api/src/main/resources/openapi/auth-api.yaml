@@ -1,0 +1,215 @@
+openapi: 3.0.3
+info:
+  title: Auth API
+  version: v1
+tags:
+  - name: Аутентификация
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      tags: [Аутентификация]
+      summary: Вход пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenEnvelope'
+  /auth/register:
+    post:
+      operationId: register
+      tags: [Аутентификация]
+      summary: Регистрация пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenEnvelope'
+        '409':
+          description: Пользователь с таким логином или email уже существует
+  /auth/refresh:
+    post:
+      operationId: refreshToken
+      tags: [Аутентификация]
+      summary: Обновление токена
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenEnvelope'
+  /auth/forgot-password:
+    post:
+      operationId: forgotPassword
+      tags: [Аутентификация]
+      summary: Сброс пароля в демонстрационном режиме
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasswordResetEnvelope'
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [Аутентификация]
+      summary: Текущий пользователь
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUserEnvelope'
+  /auth/me/profile:
+    put:
+      operationId: updateProfile
+      tags: [Аутентификация]
+      summary: Обновление профиля пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUserEnvelope'
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    RegisterRequest:
+      type: object
+      required: [username, password, fullName, email]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+    RefreshRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+    ForgotPasswordRequest:
+      type: object
+      required: [usernameOrEmail]
+      properties:
+        usernameOrEmail:
+          type: string
+    UpdateProfileRequest:
+      type: object
+      required: [fullName, email]
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+    AuthTokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        tokenType:
+          type: string
+        expiresInSeconds:
+          type: integer
+    CurrentUserResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+        username:
+          type: string
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+        roles:
+          type: array
+          items:
+            type: string
+    PasswordResetResponse:
+      type: object
+      properties:
+        username:
+          type: string
+        temporaryPassword:
+          type: string
+        message:
+          type: string
+    AuthTokenEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/AuthTokenResponse'
+        meta:
+          type: object
+          additionalProperties: true
+    CurrentUserEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CurrentUserResponse'
+        meta:
+          type: object
+          additionalProperties: true
+    PasswordResetEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PasswordResetResponse'
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,23 @@
+flowchart LR
+    FM["Fast mode"] --> FM1["postgres"]
+    FM --> FM2["core-service"]
+    FM --> FM3["optional admin-app"]
+
+    PM["Platform mode"] --> PM1["postgres"]
+    PM --> PM2["auth-service"]
+    PM --> PM3["gateway-service"]
+    PM --> PM4["core-service"]
+    PM --> PM5["admin-app"]
+    PM --> PM6["optional nginx"]
+
+    SM["Showcase mode"] --> SM1["postgres"]
+    SM --> SM2["redis"]
+    SM --> SM3["kafka"]
+    SM --> SM4["config-server"]
+    SM --> SM5["discovery-service"]
+    SM --> SM6["auth-service"]
+    SM --> SM7["gateway-service"]
+    SM --> SM8["core-service"]
+    SM --> SM9["admin-app"]
+    SM --> SM10["widget-app"]
+    SM --> SM11["nginx"]

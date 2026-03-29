@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-latit}
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1357}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-latit}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.jvm-service
+      args:
+        SERVICE_PROJECT: :backend:services:auth-service
+        SERVICE_DIR: backend/services/auth-service
+    environment:
+      SERVER_PORT: ${AUTH_PORT:-8082}
+      JWT_SECRET: ${JWT_SECRET:-olymp-super-secret-signing-key-change-me}
+    ports:
+      - "${AUTH_PORT:-8082}:8082"
+
+  core-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.jvm-service
+      args:
+        SERVICE_PROJECT: :backend:services:core-service
+        SERVICE_DIR: backend/services/core-service
+    environment:
+      SPRING_PROFILES_ACTIVE: standalone
+      SERVER_PORT: ${CORE_PORT:-8080}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-latit}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-admin}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-1357}
+      JWT_SECRET: ${JWT_SECRET:-olymp-super-secret-signing-key-change-me}
+    ports:
+      - "${CORE_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+
+  admin-app:
+    image: node:22-alpine
+    working_dir: /workspace/frontend
+    command: ["sh", "-c", "npm install && npm run dev:admin -- --host 0.0.0.0 --port 4173"]
+    environment:
+      VITE_API_BASE_URL: http://localhost:${CORE_PORT:-8080}/api/core
+      VITE_AUTH_BASE_URL: http://localhost:${AUTH_PORT:-8082}
+    ports:
+      - "${ADMIN_APP_PORT:-4173}:4173"
+    volumes:
+      - ./frontend:/workspace/frontend

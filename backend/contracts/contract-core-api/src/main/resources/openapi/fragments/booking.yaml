@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Booking fragment - тестовое с прошлых лет для примера
+  version: v1
+paths:
+  /api/core/bookings:
+    post:
+      operationId: createBooking
+      summary: Создать бронирование
+  /api/core/bookings/read-models:
+    get:
+      operationId: listBookingSummaries
+      summary: Получить список read-model бронирований
+  /api/core/bookings/read-models/{bookingId}:
+    get:
+      operationId: getBookingSummary
+      summary: Получить read-model бронирования

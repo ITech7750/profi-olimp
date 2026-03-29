@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/${POSTGRES_DB:latit}
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASSWORD:1357}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: ${DISCOVERY_URL:http://discovery-service:8761/eureka}
+
+app:
+  security:
+    enabled: true
+  kafka:
+    enabled: true
+    topic-prefix: olymp

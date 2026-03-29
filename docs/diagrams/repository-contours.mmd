@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph BE["backend"]
+        BES["services"]
+        BET["starters"]
+        BEC["contracts"]
+        BED["docs"]
+    end
+
+    subgraph FE["frontend"]
+        FEA["apps"]
+        FEP["packages"]
+        FET["templates"]
+        FED["docs"]
+    end
+
+    subgraph INF["infra"]
+        INFD["docker"]
+        INFN["nginx"]
+        INFC["config-repo"]
+        INFS["scripts"]
+    end
+
+    BEC --> FEP
+    BET --> BES
+    BEC --> BES
+    INFN --> FEA
+    INFN --> BES

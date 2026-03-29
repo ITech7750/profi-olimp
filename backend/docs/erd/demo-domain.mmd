@@ -1,0 +1,44 @@
+erDiagram
+    VENUE ||--o{ SEAT : содержит
+    VENUE ||--o{ EVENT : принимает
+    EVENT ||--o{ BOOKING : получает
+    BOOKING ||--o{ BOOKING_SEAT : включает
+    SEAT ||--o{ BOOKING_SEAT : резервируется
+
+    VENUE {
+        uuid venue_id PK
+        string name
+        string city
+        int capacity
+    }
+
+    SEAT {
+        uuid seat_id PK
+        uuid venue_id FK
+        string code
+        string zone
+    }
+
+    EVENT {
+        uuid event_id PK
+        uuid venue_id FK
+        string title
+        timestamptz starts_at
+        timestamptz ends_at
+        string status
+    }
+
+    BOOKING {
+        uuid booking_id PK
+        uuid event_id FK
+        string customer_email
+        string status
+        int seat_count
+    }
+
+    BOOKING_SEAT {
+        uuid booking_seat_id PK
+        uuid booking_id FK
+        uuid event_id FK
+        uuid seat_id FK
+    }

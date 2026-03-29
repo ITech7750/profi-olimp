@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant User as Пользователь
+    participant Admin as admin-app / widget-app
+    participant Gateway as gateway-service
+    participant Core as core-service
+    participant DB as PostgreSQL
+
+    User->>Admin: действие в UI
+    Admin->>Gateway: HTTP запрос /api/core/...
+    Gateway->>Core: проброс маршрута и контекста
+    Core->>DB: чтение/запись
+    DB-->>Core: данные
+    Core-->>Gateway: BaseApiResponse
+    Gateway-->>Admin: JSON ответ
+    Admin-->>User: обновленный экран

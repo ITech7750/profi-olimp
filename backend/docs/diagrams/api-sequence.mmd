@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant UI as Клиент
+    participant Core as core-service
+    participant DB as PostgreSQL
+
+    UI->>Core: POST /api/core/bookings
+    Core->>Core: валидация и orchestration
+    Core->>DB: INSERT booking / booking_seat
+    DB-->>Core: сохраненная запись
+    Core-->>UI: BaseApiResponse<BookingResponse>

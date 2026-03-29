@@ -1,0 +1,79 @@
+erDiagram
+    ORGANIZATION ||--o{ LOCATION : "содержит"
+    ORGANIZATION ||--o{ ACCOUNT : "владеет"
+    BANK ||--o{ ACCOUNT : "обслуживает"
+
+    USER ||--o{ MEMBERSHIP : "имеет"
+    ROLE ||--o{ MEMBERSHIP : "назначается"
+    ORGANIZATION ||--o{ MEMBERSHIP : "контекст"
+    LOCATION ||--o{ MEMBERSHIP : "контекст"
+    MEMBERSHIP ||--o{ MEMBERSHIP_PERMISSION : "включает"
+    PERMISSION ||--o{ MEMBERSHIP_PERMISSION : "связывается"
+
+    ORGANIZATION {
+        UUID organization_id PK
+        string name
+        string short_name
+        string status
+    }
+
+    LOCATION {
+        UUID location_id PK
+        UUID organization_id FK
+        string name
+        string city
+        string address
+        string status
+    }
+
+    BANK {
+        UUID bank_id PK
+        string name
+        string code
+        string status
+    }
+
+    ACCOUNT {
+        UUID account_id PK
+        UUID bank_id FK
+        UUID organization_id FK
+        string account_number
+        string owner_name
+        string status
+    }
+
+    USER {
+        UUID user_id PK
+        string username
+        string full_name
+        string email
+        string status
+    }
+
+    ROLE {
+        UUID role_id PK
+        string code
+        string name
+        string status
+    }
+
+    PERMISSION {
+        UUID permission_id PK
+        string code
+        string name
+        string status
+    }
+
+    MEMBERSHIP {
+        UUID membership_id PK
+        UUID user_id FK
+        UUID role_id FK
+        UUID organization_id FK
+        UUID location_id FK
+        string status
+    }
+
+    MEMBERSHIP_PERMISSION {
+        UUID membership_id FK
+        UUID permission_id FK
+    }

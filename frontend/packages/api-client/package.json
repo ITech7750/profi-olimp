@@ -1,0 +1,15 @@
+{
+  "name": "@olymp-platform/api-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@olymp-platform/generated-clients": "file:../generated-clients",
+    "@olymp-platform/shared": "file:../shared"
+  }
+}

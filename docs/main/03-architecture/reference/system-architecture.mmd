@@ -1,0 +1,15 @@
+flowchart TB
+    User["Пользователь"] --> Admin["admin-app"]
+    Admin --> Auth["auth-service"]
+    Admin --> Core["core-service"]
+
+    Core --> Org["organization module"]
+    Core --> Loc["location module"]
+    Core --> Bank["bank module"]
+    Core --> Account["account module"]
+    Core --> Access["access module"]
+
+    Core --> Db[(PostgreSQL)]
+    Core --> Contracts["contract-core-api"]
+    Contracts --> Generated["generated-clients"]
+    Generated --> Admin
